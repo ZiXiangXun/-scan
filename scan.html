@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通用扫码</title>
+    <script src="https://cdn.jsdelivr.net/npm/html5-qrcode/minified/html5-qrcode.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{padding:20px;background:#fff}
+        #reader{width:100%;max-width:500px;margin:0 auto 20px;border-radius:12px}
+        .scan-btn{width:220px;height:50px;background:#007AFF;color:#fff;font-size:18px;border:none;border-radius:12px;position:fixed;bottom:50px;left:50%;transform:translateX(-50%)}
+    </style>
+</head>
+<body>
+    <div id="reader"></div>
+    <button class="scan-btn" onclick="startScan()">开始扫码</button>
+
+    <script>
+        let scanner = null;
+        async function startScan(){
+            if(scanner) scanner.stop();
+            scanner = new Html5Qrcode("reader");
+            await scanner.start(
+                { facingMode: "environment" },
+                { fps: 10, qrbox: {width:300, height:300} },
+                (scanResult) => {
+                    scanner.stop();
+                    // ✅ 核心：扫到什么链接，就打开什么链接（无固定表单）
+                    window.location.href = scanResult;
+                },
+                (err) => {}
+            )
+        }
+    </script>
+</body>
+</html>
